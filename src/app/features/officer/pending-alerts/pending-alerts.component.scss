@@ -1,0 +1,37 @@
+.pending-container {
+    max-width: 900px;
+    margin: 30px auto;
+    color: white;
+
+    .refresh {
+        margin-bottom: 15px;
+        background: #0288d1;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 6px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #555;
+        }
+
+        button {
+            padding: 5px 12px;
+            background: #ffca28;
+            color: black;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    }
+
+    .error {
+        color: #ff7373;
+    }
+}

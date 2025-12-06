@@ -1,0 +1,94 @@
+<div class="auth-container">
+
+    <div class="glass-card register-card">
+
+        <!-- Popup de éxito -->
+        <div *ngIf="showSuccess" class="success-popup">
+            <mat-icon>check</mat-icon>
+        </div>
+
+        <div class="logo">
+            <mat-icon>person_add</mat-icon>
+        </div>
+
+        <h1 class="title">Crear Cuenta</h1>
+        <p class="subtitle">Regístrate para mantener segura tu comunidad</p>
+
+        <form (ngSubmit)="register()" #regForm="ngForm" autocomplete="off">
+
+            <!-- DNI -->
+            <mat-form-field appearance="outline" class="field" [ngClass]="{
+          'valid-field': dniValid,
+          'invalid-field': dniInvalid
+        }">
+
+                <mat-icon matPrefix>badge</mat-icon>
+                <mat-label>DNI*</mat-label>
+
+                <input matInput name="dni" [(ngModel)]="dni" required minlength="8" maxlength="8" pattern="^[0-9]{8}$"
+                    (input)="validateRegisterField('dni')" placeholder="Ingresa tu DNI" />
+
+            </mat-form-field>
+
+            <!-- NOMBRE COMPLETO -->
+            <mat-form-field appearance="outline" class="field" [ngClass]="{
+          'valid-field': fullNameValid,
+          'invalid-field': fullNameInvalid
+        }">
+
+                <mat-icon matPrefix>person</mat-icon>
+                <mat-label>Nombre completo*</mat-label>
+
+                <input matInput name="fullName" [(ngModel)]="fullName" required minlength="3"
+                    pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$" (input)="validateRegisterField('fullName')"
+                    placeholder="Tu nombre completo" />
+
+            </mat-form-field>
+
+            <!-- CONTRASEÑA -->
+            <mat-form-field appearance="outline" class="field"
+                [ngClass]="{ 'valid-field': passwordValid, 'invalid-field': passwordInvalid }">
+
+                <mat-icon matPrefix>lock</mat-icon>
+                <mat-label>Contraseña*</mat-label>
+
+                <input matInput [type]="showPassword ? 'text' : 'password'" name="password" [(ngModel)]="password"
+                    required minlength="6" (input)="validateRegisterField('password')"
+                    placeholder="Mínimo 6 caracteres" />
+
+                <!-- BOTÓN MOSTRAR/OCULTAR -->
+                <button mat-icon-button matSuffix type="button" (click)="showPassword = !showPassword"
+                    class="toggle-password-btn">
+                    <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                </button>
+
+            </mat-form-field>
+
+
+            <!-- ROL -->
+            <mat-form-field appearance="outline" class="field">
+                <mat-icon matPrefix>how_to_reg</mat-icon>
+                <mat-label>Rol*</mat-label>
+
+                <mat-select [(ngModel)]="role" name="role" required>
+                    <mat-option value="CITIZEN">Ciudadano</mat-option>
+                    <mat-option value="OFFICER">Oficial</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <!-- BOTÓN -->
+            <button mat-raised-button class="primary-btn" type="submit" [disabled]="regForm.invalid || loading">
+
+                <span>{{ loading ? "Creando cuenta..." : "Crear cuenta" }}</span>
+            </button>
+
+            <p class="success" *ngIf="message">{{ message }}</p>
+            <p class="error" *ngIf="error">{{ error }}</p>
+
+        </form>
+
+        <a class="link" (click)="goLogin()">Volver al inicio</a>
+
+    </div>
+
+</div>

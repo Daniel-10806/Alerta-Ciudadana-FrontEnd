@@ -1,0 +1,50 @@
+.form-container {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+    color: white;
+
+    label {
+        font-weight: bold;
+        margin-top: 15px;
+        display: block;
+    }
+
+    input,
+    textarea,
+    select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 8px;
+        border: 1px solid #bbb;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 20px;
+        background: #0288d1;
+        border-radius: 8px;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .error {
+        color: #ff7373;
+        margin-top: 10px;
+    }
+
+    .success {
+        color: #7ce67c;
+        margin-top: 10px;
+    }
+}
+
+.map {
+    height: 300px;
+    width: 100%;
+    margin-top: 15px;
+    border-radius: 10px;
+}

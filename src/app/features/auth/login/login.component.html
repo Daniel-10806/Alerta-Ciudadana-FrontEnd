@@ -1,0 +1,66 @@
+<div class="auth-container">
+
+    <div class="glass-card login-card">
+
+        <!-- Animación de éxito -->
+        <div *ngIf="showSuccess" class="success-popup">
+            <mat-icon>check</mat-icon>
+        </div>
+
+        <!-- LOGO -->
+        <div class="logo">
+            <mat-icon>notifications_active</mat-icon>
+        </div>
+
+        <h1 class="title">Sistema de Alerta Ciudadana</h1>
+        <p class="subtitle">Protección inmediata para ciudadanos y oficiales</p>
+
+        <form (ngSubmit)="login()" #loginForm="ngForm" autocomplete="off">
+
+            <!-- DNI -->
+            <mat-form-field appearance="outline" class="field" [ngClass]="{
+          'valid-field': dniValid, 
+          'invalid-field': dniInvalid
+        }">
+
+                <mat-icon matPrefix>badge</mat-icon>
+                <mat-label>DNI</mat-label>
+
+                <input matInput name="dni" [(ngModel)]="dni" required minlength="8" maxlength="8" pattern="^[0-9]{8}$"
+                    (input)="validateLoginField('dni')" placeholder="Ingresa tu DNI" />
+
+            </mat-form-field>
+
+            <!-- PASSWORD -->
+            <mat-form-field appearance="outline" class="field"
+                [ngClass]="{ 'valid-field': passwordValid, 'invalid-field': passwordInvalid }">
+
+                <mat-icon matPrefix>lock</mat-icon>
+                <mat-label>Contraseña</mat-label>
+
+                <input matInput [type]="showPassword ? 'text' : 'password'" name="password" [(ngModel)]="password"
+                    required minlength="6" (input)="validateLoginField('password')"
+                    placeholder="Ingresa tu contraseña" />
+
+                <!-- BOTÓN MOSTRAR/OCULTAR -->
+                <button mat-icon-button matSuffix type="button" (click)="showPassword = !showPassword"
+                    class="toggle-password-btn">
+                    <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                </button>
+
+            </mat-form-field>
+
+            <!-- BOTÓN -->
+            <button mat-raised-button class="primary-btn" type="submit" [disabled]="loginForm.invalid || loading">
+
+                <span>{{ loading ? "Ingresando..." : "Ingresar" }}</span>
+
+            </button>
+
+            <p class="error" *ngIf="submitted && error">{{ error }}</p>
+
+        </form>
+
+        <a class="link" (click)="goRegister()">Crear una cuenta</a>
+    </div>
+</div>

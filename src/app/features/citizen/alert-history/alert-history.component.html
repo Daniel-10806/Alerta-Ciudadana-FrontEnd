@@ -1,0 +1,27 @@
+<div class="history-container">
+    <h2>Historial de Alertas</h2>
+
+    <p *ngIf="loading">Cargando...</p>
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <table *ngIf="alerts.length > 0">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Tipo</th>
+                <th>Descripción</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let a of alerts">
+                <td>{{ a.reportedAt | date:'short' }}</td>
+                <td>{{ a.type }}</td>
+                <td>{{ a.description }}</td>
+                <td>{{ label(a.status) }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p *ngIf="!loading && alerts.length === 0">No tienes alertas registradas.</p>
+</div>

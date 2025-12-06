@@ -1,0 +1,33 @@
+<div class="pending-container">
+    <h2>Alertas pendientes</h2>
+
+    <button class="refresh" (click)="load()">🔄 Actualizar</button>
+
+    <p *ngIf="loading">Cargando...</p>
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <table *ngIf="alerts.length > 0">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Tipo</th>
+                <th>Descripción</th>
+                <th>Ciudadano</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let a of alerts">
+                <td>{{ a.reportedAt | date:'short' }}</td>
+                <td>{{ a.type }}</td>
+                <td>{{ a.description }}</td>
+                <td>{{ a.citizenDni }}</td>
+                <td>
+                    <button (click)="openDetails(a.id)">Ver</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p *ngIf="!loading && alerts.length === 0">No hay alertas pendientes 🎉</p>
+</div>

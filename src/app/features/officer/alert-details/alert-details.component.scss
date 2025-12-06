@@ -1,0 +1,32 @@
+.details-container {
+    max-width: 700px;
+    margin: 30px auto;
+    color: white;
+
+    p {
+        margin: 8px 0;
+    }
+
+    .update-section {
+        margin-top: 20px;
+
+        select {
+            padding: 8px;
+            border-radius: 6px;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #28a745;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            color: white;
+        }
+    }
+}
+
+.error {
+    color: #ff7373;
+}

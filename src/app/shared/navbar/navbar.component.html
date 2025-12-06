@@ -1,0 +1,18 @@
+<nav class="navbar">
+    <div class="nav-left" (click)="goDashboard()">
+        <img src="assets/logo-alerta.png" class="logo" />
+        <span class="title">Alerta Ciudadana</span>
+    </div>
+
+    <div class="nav-right">
+        <a routerLink="/citizen/dashboard" *ngIf="role === 'CITIZEN'">Inicio</a>
+        <a routerLink="/citizen/create" *ngIf="role === 'CITIZEN'">Reportar</a>
+        <a routerLink="/citizen/history" *ngIf="role === 'CITIZEN'">Historial</a>
+
+        <!-- Opciones exclusivas de oficiales -->
+        <a routerLink="/officer/dashboard" *ngIf="role === 'OFFICER'">Panel</a>
+        <a routerLink="/officer/alerts" *ngIf="role === 'OFFICER'">Alertas</a>
+
+        <button class="logout" (click)="logout()">Salir</button>
+    </div>
+</nav>

@@ -1,0 +1,24 @@
+<div class="details-container" *ngIf="alert">
+    <h2>Detalle de la Alerta</h2>
+
+    <p><strong>Fecha:</strong> {{ alert.reportedAt | date:'short' }}</p>
+    <p><strong>Tipo:</strong> {{ alert.type }}</p>
+    <p><strong>Descripción:</strong> {{ alert.description }}</p>
+    <p><strong>Ciudadano:</strong> {{ alert.citizenDni }}</p>
+    <p><strong>Ubicación:</strong> {{ alert.coordinates.lat }}, {{ alert.coordinates.lon }}</p>
+    <p><strong>Estado actual:</strong> {{ statusLabel(alert.status) }}</p>
+
+    <div class="update-section">
+        <label>Nuevo estado:</label>
+        <select [(ngModel)]="newStatus">
+            <option value="PENDING">Pendiente</option>
+            <option value="IN_PROGRESS">En atención</option>
+            <option value="CLOSED">Cerrada</option>
+        </select>
+
+        <button (click)="updateStatus()">Actualizar</button>
+    </div>
+</div>
+
+<p *ngIf="loading">Cargando...</p>
+<p class="error" *ngIf="error">{{ error }}</p>
